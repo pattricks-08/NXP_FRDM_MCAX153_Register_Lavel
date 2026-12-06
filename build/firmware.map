@@ -1,0 +1,405 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccN8d4Je.o
+ .data          0x00000000        0x0 /tmp/ccN8d4Je.o
+ .bss           0x00000000        0x0 /tmp/ccN8d4Je.o
+ .text          0x00000000        0x0 /tmp/ccDRx0hc.o
+ .data          0x00000000        0x0 /tmp/ccDRx0hc.o
+ .bss           0x00000000        0x0 /tmp/ccDRx0hc.o
+ .data.SystemCoreClock
+                0x00000000        0x4 /tmp/ccDRx0hc.o
+ .text.SystemCoreClockUpdate
+                0x00000000        0xc /tmp/ccDRx0hc.o
+ .data          0x00000000        0x0 /tmp/ccuhgO25.o
+ .bss           0x00000000        0x0 /tmp/ccuhgO25.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+m_interrupts     0x00000000         0x00000200         xr
+m_text           0x00000200         0x0001fe00         xr
+m_data           0x20000000         0x00006000         rw
+m_sramx0         0x04000000         0x00002000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccN8d4Je.o
+LOAD /tmp/ccDRx0hc.o
+LOAD /tmp/ccuhgO25.o
+LOAD /home/pattricks/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main/nofp/libgcc.a
+                0x00000400                        HEAP_SIZE = DEFINED (__heap_size__)?__heap_size__:0x400
+                0x00000800                        STACK_SIZE = DEFINED (__stack_size__)?__stack_size__:0x800
+
+.interrupts     0x00000000      0x180
+                0x00000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x00000000      0x180 /tmp/ccuhgO25.o
+                0x00000000                __Vectors
+                0x00000180                        . = ALIGN (0x4)
+
+.text           0x00000200      0x524
+                0x00000200                        . = ALIGN (0x4)
+ *(.text)
+ .text          0x00000200      0x340 /tmp/ccuhgO25.o
+                0x00000200                Reset_Handler
+                0x00000294                GLIKEY0_DriverIRQHandler
+                0x00000294                CMC_DriverIRQHandler
+                0x00000294                WUU0_DriverIRQHandler
+                0x00000294                DebugMon_Handler
+                0x00000294                Reserved33_DriverIRQHandler
+                0x00000294                I3C0_DriverIRQHandler
+                0x00000294                Reserved39_DriverIRQHandler
+                0x00000294                WAKETIMER0_DriverIRQHandler
+                0x00000294                MBC0_DriverIRQHandler
+                0x00000294                LPTMR0_DriverIRQHandler
+                0x00000294                FLEXPWM0_SUBMODULE1_DriverIRQHandler
+                0x00000294                LPI2C0_DriverIRQHandler
+                0x00000294                FLEXPWM0_RELOAD_ERROR_DriverIRQHandler
+                0x00000294                QDC0_HOME_DriverIRQHandler
+                0x00000294                Reserved82_DriverIRQHandler
+                0x00000294                QDC0_WATCHDOG_DriverIRQHandler
+                0x00000294                ERM0_MULTI_BIT_DriverIRQHandler
+                0x00000294                Reserved36_DriverIRQHandler
+                0x00000294                CTIMER2_DriverIRQHandler
+                0x00000294                UsageFault_Handler
+                0x00000294                CMP1_DriverIRQHandler
+                0x00000294                DefaultISR
+                0x00000294                USB0_DriverIRQHandler
+                0x00000294                QDC0_INDEX_DriverIRQHandler
+                0x00000294                UTICK0_DriverIRQHandler
+                0x00000294                Reserved41_DriverIRQHandler
+                0x00000294                FLEXPWM0_SUBMODULE2_DriverIRQHandler
+                0x00000294                LPUART2_DriverIRQHandler
+                0x00000294                WWDT0_DriverIRQHandler
+                0x00000294                Reserved84_DriverIRQHandler
+                0x00000294                FLEXPWM0_FAULT_DriverIRQHandler
+                0x00000294                GPIO0_DriverIRQHandler
+                0x00000294                Reserved38_DriverIRQHandler
+                0x00000294                FREQME0_DriverIRQHandler
+                0x00000294                Reserved22_DriverIRQHandler
+                0x00000294                Reserved53_DriverIRQHandler
+                0x00000294                Reserved35_DriverIRQHandler
+                0x00000294                CTIMER0_DriverIRQHandler
+                0x00000294                Reserved79_DriverIRQHandler
+                0x00000294                Reserved91_DriverIRQHandler
+                0x00000294                Reserved24_DriverIRQHandler
+                0x00000294                CTIMER1_DriverIRQHandler
+                0x00000294                QDC0_COMPARE_DriverIRQHandler
+                0x00000294                LPUART1_DriverIRQHandler
+                0x00000294                SecureFault_Handler
+                0x00000294                Reserved92_DriverIRQHandler
+                0x00000294                Reserved95_DriverIRQHandler
+                0x00000294                LPSPI0_DriverIRQHandler
+                0x00000294                DMA_CH3_DriverIRQHandler
+                0x00000294                Reserved83_DriverIRQHandler
+                0x00000294                Reserved72_DriverIRQHandler
+                0x00000294                Reserved23_DriverIRQHandler
+                0x00000294                Reserved93_DriverIRQHandler
+                0x00000294                Reserved65_DriverIRQHandler
+                0x00000294                ERM0_SINGLE_BIT_DriverIRQHandler
+                0x00000294                DMA_CH2_DriverIRQHandler
+                0x00000294                MemManage_Handler
+                0x00000294                Reserved51_DriverIRQHandler
+                0x00000294                Reserved25_DriverIRQHandler
+                0x00000294                Reserved94_DriverIRQHandler
+                0x00000294                FMU0_DriverIRQHandler
+                0x00000294                LPSPI1_DriverIRQHandler
+                0x00000294                Reserved77_DriverIRQHandler
+                0x00000294                Reserved16_DriverIRQHandler
+                0x00000294                LPUART0_DriverIRQHandler
+                0x00000294                GPIO2_DriverIRQHandler
+                0x00000294                Reserved85_DriverIRQHandler
+                0x00000294                ADC0_DriverIRQHandler
+                0x00000294                CMP0_DriverIRQHandler
+                0x00000294                CDOG0_DriverIRQHandler
+                0x00000294                Reserved59_DriverIRQHandler
+                0x00000294                DMA_CH0_DriverIRQHandler
+                0x00000294                Reserved58_DriverIRQHandler
+                0x00000294                DMA_CH1_DriverIRQHandler
+                0x00000294                SPC0_DriverIRQHandler
+                0x00000294                BusFault_Handler
+                0x00000294                Reserved43_DriverIRQHandler
+                0x00000294                Reserved46_DriverIRQHandler
+                0x00000294                Reserved37_DriverIRQHandler
+                0x00000294                Reserved86_DriverIRQHandler
+                0x00000294                GPIO1_DriverIRQHandler
+                0x00000294                FLEXPWM0_SUBMODULE0_DriverIRQHandler
+                0x00000294                Reserved50_DriverIRQHandler
+                0x00000294                OS_EVENT_DriverIRQHandler
+                0x00000294                SCG0_DriverIRQHandler
+                0x00000294                GPIO3_DriverIRQHandler
+                0x00000298                NMI_Handler
+                0x0000029c                HardFault_Handler
+                0x000002a0                SVC_Handler
+                0x000002a4                PendSV_Handler
+                0x000002a8                SysTick_Handler
+                0x000002ac                Reserved16_IRQHandler
+                0x000002b0                CMC_IRQHandler
+                0x000002b4                DMA_CH0_IRQHandler
+                0x000002b8                DMA_CH1_IRQHandler
+                0x000002bc                DMA_CH2_IRQHandler
+                0x000002c0                DMA_CH3_IRQHandler
+                0x000002c4                Reserved22_IRQHandler
+                0x000002c8                Reserved23_IRQHandler
+                0x000002cc                Reserved24_IRQHandler
+                0x000002d0                Reserved25_IRQHandler
+                0x000002d4                ERM0_SINGLE_BIT_IRQHandler
+                0x000002d8                ERM0_MULTI_BIT_IRQHandler
+                0x000002dc                FMU0_IRQHandler
+                0x000002e0                GLIKEY0_IRQHandler
+                0x000002e4                MBC0_IRQHandler
+                0x000002e8                SCG0_IRQHandler
+                0x000002ec                SPC0_IRQHandler
+                0x000002f0                Reserved33_IRQHandler
+                0x000002f4                WUU0_IRQHandler
+                0x000002f8                Reserved35_IRQHandler
+                0x000002fc                Reserved36_IRQHandler
+                0x00000300                Reserved37_IRQHandler
+                0x00000304                Reserved38_IRQHandler
+                0x00000308                Reserved39_IRQHandler
+                0x0000030c                I3C0_IRQHandler
+                0x00000310                Reserved41_IRQHandler
+                0x00000314                LPI2C0_IRQHandler
+                0x00000318                Reserved43_IRQHandler
+                0x0000031c                LPSPI0_IRQHandler
+                0x00000320                LPSPI1_IRQHandler
+                0x00000324                Reserved46_IRQHandler
+                0x00000328                LPUART0_IRQHandler
+                0x0000032c                LPUART1_IRQHandler
+                0x00000330                LPUART2_IRQHandler
+                0x00000334                Reserved50_IRQHandler
+                0x00000338                Reserved51_IRQHandler
+                0x0000033c                USB0_IRQHandler
+                0x00000340                Reserved53_IRQHandler
+                0x00000344                CDOG0_IRQHandler
+                0x00000348                CTIMER0_IRQHandler
+                0x0000034c                CTIMER1_IRQHandler
+                0x00000350                CTIMER2_IRQHandler
+                0x00000354                Reserved58_IRQHandler
+                0x00000358                Reserved59_IRQHandler
+                0x0000035c                FLEXPWM0_RELOAD_ERROR_IRQHandler
+                0x00000360                FLEXPWM0_FAULT_IRQHandler
+                0x00000364                FLEXPWM0_SUBMODULE0_IRQHandler
+                0x00000368                FLEXPWM0_SUBMODULE1_IRQHandler
+                0x0000036c                FLEXPWM0_SUBMODULE2_IRQHandler
+                0x00000370                Reserved65_IRQHandler
+                0x00000374                QDC0_COMPARE_IRQHandler
+                0x00000378                QDC0_HOME_IRQHandler
+                0x0000037c                QDC0_WATCHDOG_IRQHandler
+                0x00000380                QDC0_INDEX_IRQHandler
+                0x00000384                FREQME0_IRQHandler
+                0x00000388                LPTMR0_IRQHandler
+                0x0000038c                Reserved72_IRQHandler
+                0x00000390                OS_EVENT_IRQHandler
+                0x00000394                WAKETIMER0_IRQHandler
+                0x00000398                UTICK0_IRQHandler
+                0x0000039c                WWDT0_IRQHandler
+                0x000003a0                Reserved77_IRQHandler
+                0x000003a4                ADC0_IRQHandler
+                0x000003a8                Reserved79_IRQHandler
+                0x000003ac                CMP0_IRQHandler
+                0x000003b0                CMP1_IRQHandler
+                0x000003b4                Reserved82_IRQHandler
+                0x000003b8                Reserved83_IRQHandler
+                0x000003bc                Reserved84_IRQHandler
+                0x000003c0                Reserved85_IRQHandler
+                0x000003c4                Reserved86_IRQHandler
+                0x000003c8                GPIO0_IRQHandler
+                0x000003cc                GPIO1_IRQHandler
+                0x000003d0                GPIO2_IRQHandler
+                0x000003d4                GPIO3_IRQHandler
+                0x000003d8                Reserved91_IRQHandler
+                0x000003dc                Reserved92_IRQHandler
+                0x000003e0                Reserved93_IRQHandler
+                0x000003e4                Reserved94_IRQHandler
+                0x000003e8                Reserved95_IRQHandler
+ *(.text*)
+ .text.delay    0x00000540       0x22 /tmp/ccN8d4Je.o
+                0x00000540                delay
+ *fill*         0x00000562        0x2 
+ .text.main     0x00000564       0x4c /tmp/ccN8d4Je.o
+                0x00000564                main
+ .text.SystemInit
+                0x000005b0      0x168 /tmp/ccDRx0hc.o
+                0x000005b0                SystemInit
+ .text.SystemInitHook
+                0x00000718        0xc /tmp/ccDRx0hc.o
+                0x00000718                SystemInitHook
+ *(.rodata)
+ *(.rodata*)
+ *(.glue_7)
+ .glue_7        0x00000724        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x00000724        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x00000724                        . = ALIGN (0x4)
+
+.vfp11_veneer   0x00000724        0x0
+ .vfp11_veneer  0x00000724        0x0 linker stubs
+
+.v4_bx          0x00000724        0x0
+ .v4_bx         0x00000724        0x0 linker stubs
+
+.iplt           0x00000724        0x0
+ .iplt          0x00000724        0x0 /tmp/ccN8d4Je.o
+
+.rel.dyn        0x00000724        0x0
+ .rel.iplt      0x00000724        0x0 /tmp/ccN8d4Je.o
+
+.ARM.extab
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+
+.ARM            0x00000724        0x0
+                0x00000724                        __exidx_start = .
+ *(.ARM.exidx*)
+                0x00000724                        __exidx_end = .
+
+.ctors          0x00000724        0x0
+                0x00000724                        __CTOR_LIST__ = .
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend.o *crtend?.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+                0x00000724                        __CTOR_END__ = .
+
+.dtors          0x00000724        0x0
+                0x00000724                        __DTOR_LIST__ = .
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend.o *crtend?.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+                0x00000724                        __DTOR_END__ = .
+
+.preinit_array  0x00000724        0x0
+                [!provide]                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array*)
+                [!provide]                        PROVIDE (__preinit_array_end = .)
+
+.init_array     0x00000724        0x0
+                [!provide]                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                [!provide]                        PROVIDE (__init_array_end = .)
+
+.fini_array     0x00000724        0x0
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array*)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+                0x00000724                        __etext = .
+                0x00000724                        __DATA_ROM = .
+
+.data           0x20000000        0x0 load address 0x00000724
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __DATA_RAM = .
+                0x20000000                        __data_start__ = .
+ *(.ramfunc*)
+ *(.data)
+ *(.data*)
+ *(.jcr*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __data_end__ = .
+                0x00000724                        __DATA_END = (__DATA_ROM + (__data_end__ - __data_start__))
+                0x00020000                        text_end = (ORIGIN (m_text) + LENGTH (m_text))
+                0x00000001                        ASSERT ((__DATA_END <= text_end), region m_text overflowed with text and data)
+
+.igot.plt       0x20000000        0x0
+ .igot.plt      0x20000000        0x0 /tmp/ccN8d4Je.o
+
+.bss            0x20000000        0x0
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __START_BSS = .
+                0x20000000                        __bss_start__ = .
+ *(.bss)
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __bss_end__ = .
+                0x20000000                        __END_BSS = .
+
+.heap           0x20000000      0x400
+                0x20000000                        . = ALIGN (0x8)
+                0x20000000                        __end__ = .
+                [!provide]                        PROVIDE (end = .)
+                0x20000000                        __HeapBase = .
+                0x20000400                        . = (. + HEAP_SIZE)
+ *fill*         0x20000000      0x400 
+                0x20000400                        __HeapLimit = .
+                0x20000400                        __heap_limit = .
+
+.stack          0x20000400      0x800
+                0x20000400                        . = ALIGN (0x8)
+                0x20000c00                        . = (. + STACK_SIZE)
+ *fill*         0x20000400      0x800 
+                0x20006000                        __StackTop = (ORIGIN (m_data) + LENGTH (m_data))
+                0x20005800                        __StackLimit = (__StackTop - STACK_SIZE)
+                [!provide]                        PROVIDE (__stack = __StackTop)
+
+.ARM.attributes
+                0x00000000       0x30
+ *(.ARM.attributes)
+ .ARM.attributes
+                0x00000000       0x32 /tmp/ccN8d4Je.o
+ .ARM.attributes
+                0x00000032       0x32 /tmp/ccDRx0hc.o
+ .ARM.attributes
+                0x00000064       0x20 /tmp/ccuhgO25.o
+                0x00000001                        ASSERT ((__StackLimit >= __HeapLimit), region m_data overflowed with stack and heap)
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x14d5
+ .debug_info    0x00000000       0xb2 /tmp/ccN8d4Je.o
+ .debug_info    0x000000b2      0xbeb /tmp/ccDRx0hc.o
+ .debug_info    0x00000c9d      0x838 /tmp/ccuhgO25.o
+
+.debug_abbrev   0x00000000      0x21c
+ .debug_abbrev  0x00000000       0x81 /tmp/ccN8d4Je.o
+ .debug_abbrev  0x00000081      0x175 /tmp/ccDRx0hc.o
+ .debug_abbrev  0x000001f6       0x26 /tmp/ccuhgO25.o
+
+.debug_aranges  0x00000000       0x78
+ .debug_aranges
+                0x00000000       0x28 /tmp/ccN8d4Je.o
+ .debug_aranges
+                0x00000028       0x30 /tmp/ccDRx0hc.o
+ .debug_aranges
+                0x00000058       0x20 /tmp/ccuhgO25.o
+
+.debug_rnglists
+                0x00000000       0x39
+ .debug_rnglists
+                0x00000000       0x19 /tmp/ccN8d4Je.o
+ .debug_rnglists
+                0x00000019       0x20 /tmp/ccDRx0hc.o
+
+.debug_line     0x00000000      0x61d
+ .debug_line    0x00000000      0x105 /tmp/ccN8d4Je.o
+ .debug_line    0x00000105      0x2db /tmp/ccDRx0hc.o
+ .debug_line    0x000003e0      0x23d /tmp/ccuhgO25.o
+
+.debug_str      0x00000000     0x1794
+ .debug_str     0x00000000     0x1794 /tmp/ccN8d4Je.o
+                                0x16c (size before relaxing)
+ .debug_str     0x00001794      0x7b7 /tmp/ccDRx0hc.o
+ .debug_str     0x00001794     0x1024 /tmp/ccuhgO25.o
+
+.comment        0x00000000       0x45
+ .comment       0x00000000       0x45 /tmp/ccN8d4Je.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045       0x46 /tmp/ccDRx0hc.o
+
+.debug_frame    0x00000000       0xcc
+ .debug_frame   0x00000000       0x54 /tmp/ccN8d4Je.o
+ .debug_frame   0x00000054       0x78 /tmp/ccDRx0hc.o
+
+.debug_line_str
+                0x00000000       0x81
+ .debug_line_str
+                0x00000000       0x81 /tmp/ccuhgO25.o
