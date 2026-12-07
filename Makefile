@@ -1,63 +1,43 @@
-# ==========================================
-# FRDM-MCXA153 Bare-Metal Makefile
-# ==========================================
 
-SDK := $(HOME)/RVCE/NXP/frdm_mcxa153/mcuxsdk
-DEV := $(SDK)/devices/MCX/MCXA/MCXA153
+TOOLCHAIN :=
+CC      := $(TOOLCHAIN)arm-none-eabi-gcc
+OBJCOPY := $(TOOLCHAIN)arm-none-eabi-objcopy
+SIZE    := $(TOOLCHAIN)arm-none-eabi-size
 
-TOOLCHAIN := $(HOME)/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin
+BUILD  := build
+TARGET := $(BUILD)/firmware
 
-CC      := $(TOOLCHAIN)/arm-none-eabi-gcc
-OBJCOPY := $(TOOLCHAIN)/arm-none-eabi-objcopy
+SRCS := $(wildcard src/*.c) $(wildcard drivers/*.c) $(wildcard startup/*.c)
+OBJS := $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
 
-TARGET := build/firmware
+CFLAGS := -mcpu=cortex-m33+nodsp -mthumb -mfloat-abi=soft \
+          -O0 -g -Wall -ffreestanding \
+          -ffunction-sections -fdata-sections \
+          -Iheader -Idrivers -MMD -MP
 
-# CPU configuration
-CFLAGS := -mcpu=cortex-m33+nodsp \
-          -mthumb \
-          -mfloat-abi=soft \
-          -O0 -g \
-          -ffreestanding \
-          -fno-builtin \
-          -ffunction-sections \
-          -fdata-sections \
-          -DCPU_MCXA153VLH \
-          -D__START=main \
-          -D__STARTUP_CLEAR_BSS
-
-# Header directories
-INCLUDES := -Iheader \
-            -I$(DEV) \
-            -I$(SDK)/devices/MCX/MCXA \
-            -I$(SDK)/devices/MCX/MCXA/periph \
-            -I$(SDK)/arch/arm/CMSIS/Core/Include
-
-# Linker configuration
-LDFLAGS := -T$(DEV)/gcc/MCXA153_flash.ld \
-           -nostdlib \
-           -Wl,--gc-sections \
+LDFLAGS := -T linker/linker.ld -nostdlib -Wl,--gc-sections \
            -Wl,-Map=$(TARGET).map
 
-# Application source files
-SOURCES := main.c
-
-# NXP startup and system initialization
-NXP_SOURCES := $(DEV)/system_MCXA153.c \
-               $(DEV)/gcc/startup_MCXA153.S
-
-.PHONY: all clean
+.PHONY: all clean flash
 
 all: $(TARGET).elf $(TARGET).bin
+	$(SIZE) $(TARGET).elf
 
-build:
-	mkdir -p build
+$(BUILD)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-$(TARGET).elf: $(SOURCES) $(NXP_SOURCES) header/frdm153.h | build
-	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) \
-	-o $@ $(SOURCES) $(NXP_SOURCES) -lgcc
+$(TARGET).elf: $(OBJS) linker/linker.ld
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) -o $@
 
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
 clean:
-	rm -rf build
+	rm -rf $(BUILD)
+
+# Fill in once the manual command works (see LinkServer flash --help)
+flash: all
+	LinkServer flash <device-name> load $(TARGET).elf
+
+-include $(OBJS:.o=.d)
