@@ -10,6 +10,9 @@ TARGET := $(BUILD)/firmware
 SRCS := $(wildcard src/*.c) $(wildcard drivers/*.c) $(wildcard startup/*.c)
 OBJS := $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
 
+LINKSERVER ?= /usr/local/LinkServer_26.9.130/LinkServer
+DEVICE := MCXA153:FRDM-MCXA153
+
 CFLAGS := -mcpu=cortex-m33+nodsp -mthumb -mfloat-abi=soft \
           -O0 -g -Wall -ffreestanding \
           -ffunction-sections -fdata-sections \
@@ -38,6 +41,7 @@ clean:
 
 # Fill in once the manual command works (see LinkServer flash --help)
 flash: all
-	LinkServer flash <device-name> load $(TARGET).elf
+	LinkServer flash $(DEVICE) load $(TARGET).elf
 
 -include $(OBJS:.o=.d)
+
