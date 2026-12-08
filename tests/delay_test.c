@@ -1,8 +1,6 @@
 
 #include <stdint.h>
 
-#define CORE_CLOCK_HZ 48000000U
-
 static void DelayLoop(uint32_t count)
 {
     __asm volatile(
@@ -24,12 +22,10 @@ void delay_us(uint32_t delayTime_us)
     if (delayTime_us == 0U)
         return;
 
-    count = ((uint64_t)delayTime_us * CORE_CLOCK_HZ) / 1000000ULL;
+    count = (uint64_t)delayTime_us * 6U;
 
     if (count > UINT32_MAX)
         count = UINT32_MAX;
-
-    count /= 4U;
 
     if (count == 0U)
         count = 1U;
