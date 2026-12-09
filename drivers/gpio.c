@@ -10,7 +10,7 @@ uint32_t port_base;
 
 typedef enum
 {
-    GPIO,
+    gpio,
     LPI2C0_SDA,
     LPI2C0_SCL,
     LPUART0_TX,
@@ -42,13 +42,20 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function){
             break;
          case 3:
             MRCC0_CC1_SET = (1<<0);
-            MRCC0_RC0_SET= (1<<0);
+            MRCC0_RC1_SET= (1<<0);
             port_base = PORT0_base + 0x3000UL;
             break;
          default:
             printf("Invalid port number. Valid ports are 1, 2, and 3.\n");
     }
-    
+    uint32_t *PCR = (uint32_t *)(port_base + 0x80UL + (pin * 4));
+    switch(function){
+        case gpio:
+            *PCR = (*PCR & ~(0xFUL << 8)) | (0x0UL << 8);
+            break;
+        default:
+    }
+
     
 }
 
