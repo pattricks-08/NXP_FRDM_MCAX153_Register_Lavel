@@ -1,6 +1,6 @@
 
 #include <stdint.h>
-#include "delay.h"
+#include "main.h"
 
 static void DelayLoop(uint32_t count)
 {
