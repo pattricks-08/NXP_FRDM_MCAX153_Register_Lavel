@@ -29,5 +29,6 @@ typedef enum
 void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_t direction);
 
 void gpio_write(uint8_t port, uint8_t pin, pin_state_t state);
+int gpio_read(uint8_t port, uint8_t pin);
 
 #endif

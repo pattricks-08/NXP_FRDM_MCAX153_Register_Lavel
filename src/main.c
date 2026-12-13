@@ -7,12 +7,16 @@
 void main(){
 
    pin_mode(3, 12, gpio, output);
+   pin_mode(2,4,gpio,input);
 
    while(1){
-      gpio_write(3, 12, high);
-      delay_ms(1000);
-      gpio_write(3, 12, low);
-      delay_ms(1000);
+
+      if(gpio_read(2,4) == 0){
+         gpio_write(3,12,high);
+      }
+      else{
+         gpio_write(3,12,low);
+      }
    }
    // MRCC0_CC1_SET = (1<<0) | (1<<8);
    // MRCC0_RC1_SET = (1<<0) | (1<<8);

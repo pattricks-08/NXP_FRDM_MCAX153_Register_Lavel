@@ -55,7 +55,7 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             port = 1;
             break;
          case 2:
-            MRCC0_CC1_SET = (1<<31);
+            MRCC0_CC0_SET = (1<<31);
             MRCC0_RC0_SET = (1<<31);
             port_base = PORT0_base + 0x2000UL;
             port = 2;
@@ -82,7 +82,10 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             //targetting the given bit in pddr and setting it according to the direction
             
             if(direction == input){
-                *PDDR = (*PDDR & ~(1UL << pin)) | (0UL << pin);
+                        *PCR |= (1UL << 12);                     // IBE: input buffer on
+                        *PCR |= (1UL << 1) | (0UL << 0);         // PE=1, PS=1: pull-up (use PS=0 for pull-down)
+                        *PDDR &= ~(1UL << pin);
+                // *PDDR = (*PDDR & ~(1UL << pin)) | (0UL << pin);
             } else if(direction == output){
                 *PDDR = (*PDDR & ~(1UL << pin)) | (1UL << pin);
             }
@@ -104,4 +107,14 @@ void gpio_write(uint8_t port, uint8_t pin, pin_state_t state){
         *PDOR = (*PDOR & ~(1UL << pin)) | (0UL << pin);
     }
 
+}
+
+int gpio_read(uint8_t port, uint8_t pin){
+      if(port < 0 || port > 3 || pin < 0 || pin > 31){
+        // printf("Invalid parameters ");
+        return -1;
+    }
+    volatile uint32_t *PDIR = (uint32_t *)(RGPIO0_base + 0x50UL+ (port * 0x1000UL));
+    int value  = (*PDIR >> pin) & 0x1UL;
+    return value;
 }
