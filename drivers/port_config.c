@@ -48,15 +48,14 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
     volatile uint32_t *PCR = (uint32_t *)(port_base + 0x80UL + (pin * 4));
     //PDDR is register uesd to set the direction of the gpio pin
     volatile uint32_t *PDDR = (uint32_t *)(RGPIO0_base + 0x54UL + (port * 0x1000UL));
-    switch(function){MRCC0_CC1 = (MRCC0_CC1 & ~(1<<(port + 5))) | (1<<(port + 5));
-            MRCC0_RC1 = (MRCC0_RC1 & ~(1<<(port + 5))) | (1<<(port + 5));
+    switch(function){
         case gpio:
             //targetting bit 8-11 and manuplating with 0 to get gpio
             *PCR = (*PCR & ~(0xFUL << 8)) | (0x0UL << 8);
-            MRCC0_CC1 = (MRCC0_CC1 & ~(1<<(port + 5))) | (1<<(port + 5));
-            MRCC0_RC1 = (MRCC0_RC1 & ~(1<<(port + 5))) | (1<<(port + 5));
-            //targetting the given bit in pddr and setting it according to the direction
+            MRCC0_CC1_SET = (1<<(port + 5));
+            MRCC0_RC1_SET = (1<<(port + 5)); 
             
+            //targetting the given bit in pddr and setting it according to the direction
             if(direction == input){
                         *PCR |= (1UL << 12);                     // IBE: input buffer on
                         *PCR |= (1UL << 1) | (0UL << 0);         // PE=1, PS=1: pull-up (use PS=0 for pull-down)
@@ -68,8 +67,18 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             break;
         
         case adc:
+            
+            //disabling the clock from the MRCC
+            MRCC0_CC0_RESET = (0 << 26);
+            MRCC0_RC0_SET = (1 << 26);
+            //disabling the automatic gate clock
+            MRCC0_ACC0 |= (0 << 26);
             //desable the input digital buffer
             *PCR |= (1UL << 12);
+            //selecting the clk select
+
+
+
             
 
             break; 

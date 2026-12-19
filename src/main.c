@@ -11,19 +11,18 @@ void main(){
 
    while(1){
 
-      if(gpio_read(2,4) == 0){
-         gpio_write(3,13,high);
-      }
-      else{
-         gpio_write(3,13,low);
-      }
+      gpio_write(3,13,high);
+      delay_ms(1000);
+      gpio_write(3,13,low);
+      delay_ms(1000);
+      
+      
+      
+      // if(gpio_read(2,4) == 0){
+      //    gpio_write(3,13,high);
+      // }
+      // else{
+      //    gpio_write(3,13,low);
+      // }
    }
-   // MRCC0_CC1_SET = (1<<0) | (1<<8);
-   // MRCC0_RC1_SET = (1<<0) | (1<<8);
-   // RGPIO3_PDDR |= (1<<12);
-   // PORT3_PC0 = 0;
-   // while(1){
-   // RGPIO3_PTOR = (1<<12);
-   // delay_ms(1000);
-   // }
 }
