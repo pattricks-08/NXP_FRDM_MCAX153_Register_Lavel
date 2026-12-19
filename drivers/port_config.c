@@ -48,7 +48,8 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
     volatile uint32_t *PCR = (uint32_t *)(port_base + 0x80UL + (pin * 4));
     //PDDR is register uesd to set the direction of the gpio pin
     volatile uint32_t *PDDR = (uint32_t *)(RGPIO0_base + 0x54UL + (port * 0x1000UL));
-    switch(function){
+    switch(function){MRCC0_CC1 = (MRCC0_CC1 & ~(1<<(port + 5))) | (1<<(port + 5));
+            MRCC0_RC1 = (MRCC0_RC1 & ~(1<<(port + 5))) | (1<<(port + 5));
         case gpio:
             //targetting bit 8-11 and manuplating with 0 to get gpio
             *PCR = (*PCR & ~(0xFUL << 8)) | (0x0UL << 8);
@@ -67,6 +68,11 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             break;
         
         case adc:
+            //desable the input digital buffer
+            *PCR |= (1UL << 12);
+            
+
+            break; 
         default:
     }
 }
