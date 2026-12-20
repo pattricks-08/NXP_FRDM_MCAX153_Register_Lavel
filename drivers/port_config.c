@@ -67,12 +67,17 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             break;
         
         case adc:
-        
+            if(port != 2 || (pin != 0 && pin != 1 && pin != 3 && pin != 6 && pin != 2 && pin != 12 && pin != 16 )){
+                return;
+            }
             //desable the input digital buffer and pull resistor
             *PCR |= (1UL << 12) | (1UL << 1);
-
+            int channel = adc_get_channel(port, pin);
+            //configure CMDL channel
+            ADC0_CMDL1 = (ADC0_CMDL1 & ~0x1FUL) | (uint32_t)channel;
             break; 
         default:
+
     }
 }
 

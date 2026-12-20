@@ -19,7 +19,8 @@ typedef enum
 typedef enum
 {
     input,
-    output
+    output,
+    null
 } pin_direction_t;
 
 typedef enum
@@ -35,6 +36,6 @@ int gpio_read(uint8_t port, uint8_t pin);
 
 void delay_us(uint32_t delayTime_us);
 void delay_ms(uint32_t delayTime_ms);
-
+int8_t adc_get_channel(uint8_t port, uint8_t pin);
 
 #endif

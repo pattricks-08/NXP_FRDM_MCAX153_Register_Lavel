@@ -39,7 +39,28 @@ void adc_init(void){
             ((numerator + (uint64_t)(denominator / 2)) / denominator);
 
             ADC0_GCR = (ADC0_GCR & ~(0x0001FFFFUL)) |gcalr;
+            ADC0_GCR |= (1UL << 24);
+
+            
             
 
 
+}
+
+int8_t adc_get_channel(uint8_t port, uint8_t pin)
+{
+    if (port != 2)
+        return -1;
+
+    switch (pin)
+    {
+        case 0:  return 0;  // ADC0_A0
+        case 1:  return 1;  // ADC0_A1
+        case 3:  return 2;  // ADC0_A2
+        case 6:  return 3;  // ADC0_A3
+        case 2:  return 4;  // ADC0_A4
+        case 12: return 5;  // ADC0_A5
+        case 16: return 6;  // ADC0_A6
+        default: return -1;
+    }
 }
