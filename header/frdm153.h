@@ -48,7 +48,12 @@
 #define ADC0_STAT      REG(ADC0_base + 0x14UL)
 #define ADC0_GCC       REG(ADC0_base + 0xF0UL)
 #define ADC0_GCR       REG(ADC0_base + 0xF8UL)
-#define ADC0_CMDL1    REG(ADC0_base + 0x100UL)
-#define ADC0_CMDH1    REG(ADC0_base + 0x104UL)
+#define ADC0_CMDL1     REG(ADC0_base + 0x100UL)
+#define ADC0_CMDH1     REG(ADC0_base + 0x104UL)
+#define ADC0_TCTRL0    REG(ADC0_base + 0xA0UL)
+#define ADC0_TSTAT0    REG(ADC0_base + 0x38UL)
+#define ADC0_SWTRIG   REG(ADC0_base + 0x34UL)
+#define ADC0_FCTRL0    REG(ADC0_base + 0xE0UL)
+#define ADC0_RESFIFO0  REG(ADC0_base + 0x300UL)
 
 #endif
