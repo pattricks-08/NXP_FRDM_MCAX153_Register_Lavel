@@ -67,19 +67,9 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             break;
         
         case adc:
-            
-            //disabling the clock from the MRCC
-            MRCC0_CC0_RESET = (0 << 26);
-            MRCC0_RC0_SET = (1 << 26);
-            //disabling the automatic gate clock
-            MRCC0_ACC0 |= (0 << 26);
-            //desable the input digital buffer
-            *PCR |= (1UL << 12);
-            //selecting the clk select
-
-
-
-            
+        
+            //desable the input digital buffer and pull resistor
+            *PCR |= (1UL << 12) | (1UL << 1);
 
             break; 
         default:

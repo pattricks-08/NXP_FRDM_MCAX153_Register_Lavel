@@ -23,6 +23,8 @@
 #define MRCC0_CC1        REG(MRCC0_BASE_ADDR + 0x50UL)
 #define MRCC0_CC1_SET    REG(MRCC0_BASE_ADDR + 0x54UL)
 #define MRCC0_CC1_RESET  REG(MRCC0_BASE_ADDR + 0x58UL)
+#define MRCC0_ADC0_CS    REG(MRCC0_BASE_ADDR + 0x110UL)
+#define MRCC0_ADC0_CD    REG(MRCC0_BASE_ADDR + 0x114UL)
 
 #define MRCC0_ACC0      REG(MRCC0_BASE_ADDR + 0x80UL)
 #define MRCC0_ACC1      REG(MRCC0_BASE_ADDR + 0x84UL)
@@ -41,7 +43,11 @@
 
 #define PORT3_PC0      REG(PORT3_BASE_ADDR + 0x80UL)
 
-#define ADC0_CTRL      REG(ADC0_base + 0x10UL)   
+#define ADC0_CTRL      REG(ADC0_base + 0x10UL)
+#define ADC0_CFG       REG(ADC0_base + 0x20UL)
+#define ADC0_STAT      REG(ADC0_base + 0x14UL)
+#define ADC0_GCC       REG(ADC0_base + 0xF0UL)
+#define ADC0_GCR       REG(ADC0_base + 0xF8UL)
 
 
 #endif

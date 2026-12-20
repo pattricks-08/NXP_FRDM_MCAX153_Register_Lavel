@@ -1,0 +1,45 @@
+#include "main.h"
+#include "frdm153.h"
+#include <stdint.h>
+
+void adc_init(void){
+            //disabling the clock from the MRCC
+            MRCC0_CC0_RESET = (1 << 26);
+            MRCC0_RC0_SET = (1 << 26);
+            //disabling the automatic gate clock
+            // MRCC0_ACC0 |= (0 << 26);
+            //by defalut 12Mh clock is selected
+            // MRCC0_ADC0_CS |= (0UL << 0);
+            // MRCC0_ADC0_CS |= (0x00 << 1);
+
+            //defining the CFG with default setting and the 5us startup delay
+            ADC0_CFG = (ADC0_CFG & ~(0xFFUL << 16)) | (0x10UL << 16);
+
+            ADC0_CTRL = (ADC0_CTRL & ~(0xFUL << 16)) | (0x8UL << 16);
+
+            //enable the ADC
+            ADC0_CTRL |= (1UL << 0); 
+            // offset-calibration request
+            ADC0_CTRL |= (1UL << 4);
+            //waiting for it complition
+            while(!(ADC0_STAT & (1UL << 10)));
+            //requesting calibration
+            ADC0_CTRL |= (1UL << 3);
+            //waiting for it complition
+            while(!(ADC0_STAT & (1UL << 10)));
+
+            //gain configurations and calculations
+            while(!(ADC0_GCC & (1UL << 24)));
+            int16_t gain = (ADC0_GCC & 0xFFFFUL);
+
+            int64_t denominator = 131072LL - (int64_t)gain;
+            int64_t numerator = 8589934592ULL;
+
+            int32_t gcalr = (uint32_t)
+            ((numerator + (uint64_t)(denominator / 2)) / denominator);
+
+            ADC0_GCR = (ADC0_GCR & ~(0x0001FFFFUL)) |gcalr;
+            
+
+
+}
