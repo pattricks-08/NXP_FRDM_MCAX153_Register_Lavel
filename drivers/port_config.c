@@ -76,6 +76,43 @@ void pin_mode(uint8_t port, uint8_t pin, pin_function_t function, pin_direction_
             //configure CMDL channel
             ADC0_CMDL1 = (ADC0_CMDL1 & ~0x1FUL) | (uint32_t)channel;
             break; 
+
+        case uart:
+            // indentifying the LPUART frm the port and pins and validation of the same
+            if((port == 0 && pin == 3 && direction == tx) || (port == 0 && pin == 2 && direction == rx)){
+                LPUART0_CS = (0x0 << 0); // clock selection for LPUART0
+                MRCC0_CC0_SET = (1 << 19); // set the clock for LPUART0
+                MRCC0_RC0_SET = (1 << 19); // relese the uart form the reset
+                if(pin == 3 && direction == tx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (0UL << 12))) | (0x02UL << 8); // set the function for lpuart0 and disable the input buffer
+                } else if(pin == 2 && direction == rx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (1UL << 12))) | (0x02UL << 8);  // set the function for lpuart0 and enable the input buffer
+                }
+            }
+            else if((port == 1 && pin == 9 && direction == tx) || (port == 1 && pin == 8 && direction == rx)){
+                LPUART1_CS = (0x0 << 0); // clock selection for LPUART1
+                MRCC0_CC0_SET = (1 << 20); // set the clock for LPUART1
+                MRCC0_RC0_SET = (1 << 20); // relese the uart form the reset
+                if(pin == 9 && direction == tx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (0UL << 12))) | (0x02UL << 8); // set the function for lpuart0 and disable the input buffer
+                } else if(pin == 8 && direction == rx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (1UL << 12))) | (0x02UL << 8);  // set the function for lpuart0 and enable the input buffer
+                }
+            }
+            else if((port == 1 && pin == 13 && direction == tx) || (port == 1 && pin == 12 && direction == rx)){
+                LPUART2_CS = (0x0 << 0); // clock selection for LPUART2
+                MRCC0_CC0_SET = (1 << 21); // set the clock for LPUART2
+                MRCC0_RC0_SET = (1 << 21); // relese the uart form the reset
+                if(pin == 13 && direction == tx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (0UL << 12))) | (0x03UL << 8); // set the function for lpuart0 and disable the input buffer
+                } else if(pin == 12 && direction == rx){
+                    *PCR = (*PCR & ~((0x1FUL << 8) | (1UL << 12))) | (0x03UL << 8);  // set the function for lpuart0 and enable the input buffer
+                }
+            }
+            else{
+                return; // select appropriate pins and port for UART
+            }
+
         default:
 
     }

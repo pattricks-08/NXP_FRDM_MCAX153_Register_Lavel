@@ -10,17 +10,17 @@ typedef enum
     adc,
     LPI2C0_SDA,
     LPI2C0_SCL,
-    LPUART0_TX,
-    LPUART0_RX,
+    uart,
     LPSPI0_SCK
-
 } pin_function_t;
 
 typedef enum
 {
     input,
     output,
-    null
+    null,
+    tx,
+    rx
 } pin_direction_t;
 
 typedef enum
