@@ -2,6 +2,7 @@
 #include "frdm153.h"
 #include <stdint.h>
 
-void uart_init(){
-    
+void lpuart_init(uint8_t port, ){
+    //disable the tx and rx
+
 }

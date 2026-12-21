@@ -9,6 +9,7 @@
 #define PORT0_base 0x400BC000UL
 #define RGPIO0_base 0x40102000UL
 #define ADC0_base  0x400AF000UL
+#define LPUART_base 0x4009F000UL
 
 
 
@@ -65,6 +66,9 @@
 #define ADC0_SWTRIG   REG(ADC0_base + 0x34UL)
 #define ADC0_FCTRL0    REG(ADC0_base + 0xE0UL)
 #define ADC0_RESFIFO0  REG(ADC0_base + 0x300UL)
+
+#define LPUART_CTRL    REG(LPUART_base + 0x18UL)
+
 
 
 
